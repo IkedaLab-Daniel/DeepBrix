@@ -72,6 +72,8 @@ DeepBrix is a full-stack web application that analyzes chess games to detect cog
 - Docker and Docker Compose
 - Groq API key ([Get one here](https://console.groq.com))
 - IBM watsonx.ai API key and Project ID ([Get started here](https://www.ibm.com/watsonx))
+- **Database**: Either Supabase PostgreSQL (recommended) or local Docker PostgreSQL
+  - For Supabase setup, see [SUPABASE_SETUP.md](SUPABASE_SETUP.md)
 
 ## 🚀 Quick Start
 
