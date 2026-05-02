@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+README.md
+npm-debug.log
+.DS_Store
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Made with Bob

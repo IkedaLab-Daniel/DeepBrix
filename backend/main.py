@@ -3,6 +3,7 @@ DeepBrix FastAPI Application
 Chess Cognitive Bias Detector
 """
 import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,8 +12,9 @@ from dotenv import load_dotenv
 from db.database import init_db, close_db
 from routers import analysis, profile, chat
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from parent directory
+env_path = Path(__file__).parent.parent / '.env'
+load_dotenv(dotenv_path=env_path)
 
 
 @asynccontextmanager
@@ -20,14 +22,22 @@ async def lifespan(app: FastAPI):
     """Lifespan context manager for startup and shutdown events."""
     # Startup
     print("Starting DeepBrix API...")
-    await init_db()
-    print("Database initialized")
+    try:
+        await init_db()
+        print("Database initialized")
+    except Exception as e:
+        print(f"⚠️  Database connection failed: {e}")
+        print("⚠️  Running in NO-DATABASE mode - API will work but data won't persist")
+        print("⚠️  Fix Supabase connection to enable full functionality")
     
     yield
     
     # Shutdown
     print("Shutting down DeepBrix API...")
-    await close_db()
+    try:
+        await close_db()
+    except:
+        pass
     print("Database connections closed")
 
 

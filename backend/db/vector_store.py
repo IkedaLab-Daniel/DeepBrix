@@ -38,7 +38,7 @@ async def insert_knowledge_vector(
         embedding=embedding,
         source_document=source_document,
         chunk_index=chunk_index,
-        metadata=metadata or {}
+        meta_data=metadata or {}  # Use meta_data column name
     )
     session.add(knowledge_vector)
     await session.flush()
@@ -69,12 +69,12 @@ async def similarity_search(
     # Build query with optional source filter
     if source_filter:
         query = text("""
-            SELECT 
+            SELECT
                 id,
                 content,
                 source_document,
                 chunk_index,
-                metadata,
+                meta_data,
                 1 - (embedding <=> :embedding::vector) as similarity
             FROM knowledge_vectors
             WHERE source_document = :source_filter
@@ -87,12 +87,12 @@ async def similarity_search(
         )
     else:
         query = text("""
-            SELECT 
+            SELECT
                 id,
                 content,
                 source_document,
                 chunk_index,
-                metadata,
+                meta_data,
                 1 - (embedding <=> :embedding::vector) as similarity
             FROM knowledge_vectors
             ORDER BY embedding <=> :embedding::vector

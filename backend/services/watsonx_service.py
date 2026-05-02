@@ -208,12 +208,15 @@ ANSWER:"""
         }
 
 
-# Global instance
-watsonx_service = WatsonxService()
+# Global instance (lazy initialization)
+_watsonx_service: Optional[WatsonxService] = None
 
 
 def get_watsonx_service() -> WatsonxService:
-    """Get the global watsonx.ai service instance."""
-    return watsonx_service
+    """Get the global watsonx.ai service instance (lazy initialization)."""
+    global _watsonx_service
+    if _watsonx_service is None:
+        _watsonx_service = WatsonxService()
+    return _watsonx_service
 
 # Made with Bob

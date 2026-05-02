@@ -8,6 +8,7 @@ sqlalchemy==2.0.25
 asyncpg==0.29.0
 psycopg2-binary==2.9.9
 pgvector==0.2.4
+greenlet==3.0.3
 
 # Chess engine
 python-chess==1.999
@@ -17,8 +18,9 @@ groq==0.4.1
 ibm-watsonx-ai==0.2.6
 
 # Embeddings
-sentence-transformers==2.3.1
-torch==2.1.2
+sentence-transformers==2.7.0
+torch==2.3.1
+transformers==4.41.2
 
 # Vector operations
 numpy==1.26.3

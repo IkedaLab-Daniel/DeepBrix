@@ -100,7 +100,7 @@ class KnowledgeVector(Base):
     embedding = Column(Vector(384), nullable=True)  # all-MiniLM-L6-v2 dimension
     source_document = Column(String(255), nullable=False)
     chunk_index = Column(Integer, nullable=False)
-    metadata = Column(JSON, nullable=True)
+    meta_data = Column(JSON, nullable=True)  # Renamed from 'metadata' (reserved name)
     created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
 
     def __repr__(self):
