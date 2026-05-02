@@ -191,12 +191,15 @@ Response:"""
             return f"Error generating response: {str(e)}"
 
 
-# Global instance
-groq_service = GroqService()
+# Global instance (lazy initialization)
+_groq_service: Optional[GroqService] = None
 
 
 def get_groq_service() -> GroqService:
-    """Get the global Groq service instance."""
-    return groq_service
+    """Get the global Groq service instance (lazy initialization)."""
+    global _groq_service
+    if _groq_service is None:
+        _groq_service = GroqService()
+    return _groq_service
 
 # Made with Bob

@@ -1,7 +1,7 @@
 """
 Bias mapper service - orchestrates the full cognitive bias detection pipeline.
 """
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.stockfish_service import get_stockfish_service
@@ -181,12 +181,15 @@ class BiasMapper:
         }
 
 
-# Global instance
-bias_mapper = BiasMapper()
+# Global instance (lazy initialization)
+_bias_mapper: Optional[BiasMapper] = None
 
 
 def get_bias_mapper() -> BiasMapper:
-    """Get the global bias mapper instance."""
-    return bias_mapper
+    """Get the global bias mapper instance (lazy initialization)."""
+    global _bias_mapper
+    if _bias_mapper is None:
+        _bias_mapper = BiasMapper()
+    return _bias_mapper
 
 # Made with Bob

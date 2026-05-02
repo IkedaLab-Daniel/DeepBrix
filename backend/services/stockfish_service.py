@@ -189,12 +189,15 @@ class StockfishService:
             return None
 
 
-# Global instance
-stockfish_service = StockfishService()
+# Global instance (lazy initialization)
+_stockfish_service: Optional[StockfishService] = None
 
 
 def get_stockfish_service() -> StockfishService:
-    """Get the global Stockfish service instance."""
-    return stockfish_service
+    """Get the global Stockfish service instance (lazy initialization)."""
+    global _stockfish_service
+    if _stockfish_service is None:
+        _stockfish_service = StockfishService()
+    return _stockfish_service
 
 # Made with Bob

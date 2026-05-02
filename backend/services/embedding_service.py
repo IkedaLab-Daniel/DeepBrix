@@ -3,8 +3,7 @@ Local embedding service using sentence-transformers.
 No API costs - runs locally.
 """
 import os
-from typing import List, Union
-from sentence_transformers import SentenceTransformer
+from typing import List, Union, Optional
 import numpy as np
 
 
@@ -20,6 +19,8 @@ class EmbeddingService:
     def _load_model(self):
         """Lazy load the model on first use."""
         if self.model is None:
+            # Import here to avoid loading heavy dependencies at module import time
+            from sentence_transformers import SentenceTransformer
             print(f"Loading embedding model: {self.model_name}")
             self.model = SentenceTransformer(self.model_name)
             print(f"Model loaded successfully. Embedding dimension: {self.dimension}")
@@ -76,12 +77,15 @@ class EmbeddingService:
         return float(dot_product / (norm1 * norm2))
 
 
-# Global instance
-embedding_service = EmbeddingService()
+# Global instance (lazy initialization)
+_embedding_service: Optional[EmbeddingService] = None
 
 
 def get_embedding_service() -> EmbeddingService:
-    """Get the global embedding service instance."""
-    return embedding_service
+    """Get the global embedding service instance (lazy initialization)."""
+    global _embedding_service
+    if _embedding_service is None:
+        _embedding_service = EmbeddingService()
+    return _embedding_service
 
 # Made with Bob
