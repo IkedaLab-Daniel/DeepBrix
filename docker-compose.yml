@@ -1,25 +1,26 @@
 version: '3.8'
 
 services:
-  postgres:
-    image: pgvector/pgvector:pg16
-    container_name: deepbrix-postgres
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-deepbrix}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-deepbrix_password}
-      POSTGRES_DB: ${POSTGRES_DB:-deepbrix}
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-deepbrix}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - deepbrix-network
+  # PostgreSQL with pgvector (optional - comment out if using Supabase)
+  # postgres:
+  #   image: pgvector/pgvector:pg16
+  #   container_name: deepbrix-postgres
+  #   environment:
+  #     POSTGRES_USER: ${POSTGRES_USER:-deepbrix}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-deepbrix_password}
+  #     POSTGRES_DB: ${POSTGRES_DB:-deepbrix}
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #     - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-deepbrix}"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #   networks:
+  #     - deepbrix-network
 
   backend:
     build:
@@ -47,9 +48,9 @@ services:
     volumes:
       - ./backend:/app
       - ./knowledge_base:/app/knowledge_base
-    depends_on:
-      postgres:
-        condition: service_healthy
+    # depends_on:
+    #   postgres:
+    #     condition: service_healthy
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
     networks:
       - deepbrix-network
